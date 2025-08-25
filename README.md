@@ -1,21 +1,24 @@
 # Books to Scrape — Scraping & EDA
 
+
 Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http://books.toscrape.com)_ afin de collecter les livres (titre, prix, note, disponibilité, catégorie, lien), d’enregistrer un **jeu de données propre** (CSV) et d’effectuer une **exploration visuelle** rapide (EDA).
 
 > **Pourquoi ce site ?** Il est explicitement conçu pour l’apprentissage et les tests de scraping (pas d’authentification, structure HTML stable).
 
----
 
-## Objectifs
+
+Objectifs
+---
 
 - Extraire les informations de **toutes les catégories**, avec **pagination**.
 - Construire des **URLs absolues** correctes vers chaque livre.
 - (Optionnel) Récupérer la **description** de chaque livre depuis la page produit.
 - Sauvegarder les données au format **CSV** et générer quelques **graphiques** simples.
 
----
 
-## Tech & dépendances
+
+Tech & dépendances
+---
 
 - Python 3.9+ (3.10 recommandé)
 - `requests` — HTTP
@@ -24,11 +27,10 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 - `matplotlib` (et éventuellement `seaborn`) — visualisation
 - `jupyter` — exécution du notebook
 
-```
 
+
+Structure recommandée du projet
 ---
-
-## Structure recommandée du projet
 
 ```
 .
@@ -40,9 +42,10 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 > Le notebook PDF partagé vient de `notebooks/`. Tu peux renommer/organiser comme ci-dessus pour pérenniser le projet.
 
----
 
-## Utilisation rapide (Notebook)
+
+Utilisation rapide (Notebook)
+---
 
 1. **Ouvre** `scraping_books.ipynb` dans Jupyter / VS Code.
 2. **Exécute** les cellules dans l’ordre. Les étapes principales :
@@ -55,9 +58,10 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 > **Astuce** : l’extraction des **descriptions** nécessite d’ouvrir chaque page produit (≈1000 requêtes). C’est plus **lent**. Lance-la en option.
 
----
 
-## Fonctions/Concepts importants
+
+Fonctions/Concepts importants
+---
 
 - **Pagination sûre** via `urllib.parse.urljoin` :
   - Utiliser `urljoin(url_actuelle, href)` pour construire la page suivante et les liens produits.
@@ -74,7 +78,8 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 ---
 
-## Schéma des données
+Schéma des données
+---
 
 | Colonne        | Type     | Description |
 |----------------|----------|-------------|
@@ -90,7 +95,8 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 ---
 
-## Visualisations fournies (EDA)
+Visualisations fournies (EDA)
+---
 
 - **Distribution des prix** (histogramme + KDE)
 - **Disponibilité** (barplot)
@@ -100,34 +106,36 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 > Les graphes sont simplement informatifs pour une première lecture du dataset.
 
----
 
-## Paramètres utiles
+
+Paramètres utiles
+---
 
 - `BASE = "http://books.toscrape.com/"`
 - `RATING_MAP = {'Zero':0, 'One':1, 'Two':2, 'Three':3, 'Four':4, 'Five':5}`
 - `timeout` des requêtes HTTP (ex. `requests.get(url, timeout=20)`).
 
+
+
+Performance & limites
 ---
-
-## Performance & limites
-
 - Le scraping **liste** (sans descriptions) est rapide (≈ 50–150 requêtes selon la pagination).
 - L’extraction des **descriptions** est **coûteuse** (≈ 1000 requêtes). À activer seulement si nécessaire.
 - Pour accélérer : mise en cache (fichiers `data/raw`), parallélisation raisonnée (attention au fair use), ou limiter à certaines catégories.
 
----
 
-## Bonnes pratiques & respect du site
+
+Bonnes pratiques & respect du site
+---
 
 - **Identifier clairement** la finalité pédagogique (ce projet).
 - **Limiter la fréquence** des requêtes (petites pauses si besoin).
 - **Ne pas surcharger** le serveur (pas de parallélisation agressive).
 - Respecter les **conditions d’utilisation** du site et les **lois locales** en matière de scraping.
 
----
 
-## Dépannage (FAQ)
+Dépannage (FAQ)
+---
 
 - **URLs de pagination ou de produit cassées** → Vérifier l’usage de `urljoin(url_actuelle, href)` plutôt qu’une concaténation manuelle.
 - **`NameError: start_url`** → S’assurer que l’URL de départ est définie avant l’appel (ex. `http://books.toscrape.com/catalogue/page-1.html` si tu fais un scraping par catalogue).
@@ -135,27 +143,11 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 - **Doublons “Books”** → Exclure la racine “Books” lors de la collecte des catégories pour ne garder que les sous-catégories.
 - **Problème d’encodage** → Utiliser `r.content` + `html.parser` (BeautifulSoup se charge de l’encodage), ou `r.encoding = 'utf-8'` au besoin.
 
+
+
+
+Licence & crédits
 ---
-
-## Reproductibilité
-
-- Figer les versions dans `requirements.txt` (exemple) :
-
-```
-beautifulsoup4==4.12.3
-requests==2.32.3
-pandas==2.2.2
-matplotlib==3.9.0
-seaborn==0.13.2
-jupyter==1.0.0
-```
-
-- Exporter le notebook en HTML/PDF pour l’archivage des résultats.  
-- Sauvegarder `outputs/books.csv` avec un horodatage si tu lances plusieurs runs.
-
----
-
-## Licence & crédits
 
 - Données : _Books to Scrape_ — site de démonstration pour l’apprentissage du scraping.
 - Code : libre d’usage à des fins pédagogiques. Ajoute une licence (MIT/Apache-2.0) si tu publies le dépôt.
