@@ -6,7 +6,7 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 ---
 
-## 🎯 Objectifs
+## Objectifs
 
 - Extraire les informations de **toutes les catégories**, avec **pagination**.
 - Construire des **URLs absolues** correctes vers chaque livre.
@@ -15,7 +15,7 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 
 ---
 
-## 🧰 Tech & dépendances
+## Tech & dépendances
 
 - Python 3.9+ (3.10 recommandé)
 - `requests` — HTTP
@@ -24,43 +24,25 @@ Un mini-projet de **web scraping** en Python sur le site _[Books to Scrape](http
 - `matplotlib` (et éventuellement `seaborn`) — visualisation
 - `jupyter` — exécution du notebook
 
-Installation rapide :
-
-```bash
-# Option 1 — venv
-python -m venv .venv
-source .venv/bin/activate  # sous Windows: .venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
-
-# Option 2 — conda
-conda create -n books-scrape python=3.10 -y
-conda activate books-scrape
-pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 ```
 
 ---
 
-## 📦 Structure recommandée du projet
+## Structure recommandée du projet
 
 ```
 .
-├── notebooks/
-│   └── scraping_books.ipynb       # Notebook principal (scraping + EDA)
-├── data/
-│   └── raw/                       # (optionnel) pages HTML cache
-├── outputs/
-│   ├── books.csv                  # Données finales
-│   └── figures/                   # Graphiques exportés
-├── README.md
-└── requirements.txt               # (optionnel)
+├── scraping_books.ipynb       # Notebook principal (scraping + EDA)
+├──  books.csv                  # Données finales
+│__README.md
+└── requirements.txt  
 ```
 
 > Le notebook PDF partagé vient de `notebooks/`. Tu peux renommer/organiser comme ci-dessus pour pérenniser le projet.
 
 ---
 
-## 🚀 Utilisation rapide (Notebook)
+## Utilisation rapide (Notebook)
 
 1. **Ouvre** `scraping_books.ipynb` dans Jupyter / VS Code.
 2. **Exécute** les cellules dans l’ordre. Les étapes principales :
@@ -75,7 +57,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 🧠 Fonctions/Concepts importants
+## Fonctions/Concepts importants
 
 - **Pagination sûre** via `urllib.parse.urljoin` :
   - Utiliser `urljoin(url_actuelle, href)` pour construire la page suivante et les liens produits.
@@ -92,7 +74,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 🗃️ Schéma des données
+## Schéma des données
 
 | Colonne        | Type     | Description |
 |----------------|----------|-------------|
@@ -108,7 +90,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 📈 Visualisations fournies (EDA)
+## Visualisations fournies (EDA)
 
 - **Distribution des prix** (histogramme + KDE)
 - **Disponibilité** (barplot)
@@ -120,7 +102,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## ⚙️ Paramètres utiles
+## Paramètres utiles
 
 - `BASE = "http://books.toscrape.com/"`
 - `RATING_MAP = {'Zero':0, 'One':1, 'Two':2, 'Three':3, 'Four':4, 'Five':5}`
@@ -128,7 +110,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 🐢 Performance & limites
+## Performance & limites
 
 - Le scraping **liste** (sans descriptions) est rapide (≈ 50–150 requêtes selon la pagination).
 - L’extraction des **descriptions** est **coûteuse** (≈ 1000 requêtes). À activer seulement si nécessaire.
@@ -136,7 +118,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## ✅ Bonnes pratiques & respect du site
+## Bonnes pratiques & respect du site
 
 - **Identifier clairement** la finalité pédagogique (ce projet).
 - **Limiter la fréquence** des requêtes (petites pauses si besoin).
@@ -145,7 +127,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 🧯 Dépannage (FAQ)
+## Dépannage (FAQ)
 
 - **URLs de pagination ou de produit cassées** → Vérifier l’usage de `urljoin(url_actuelle, href)` plutôt qu’une concaténation manuelle.
 - **`NameError: start_url`** → S’assurer que l’URL de départ est définie avant l’appel (ex. `http://books.toscrape.com/catalogue/page-1.html` si tu fais un scraping par catalogue).
@@ -155,7 +137,7 @@ pip install requests beautifulsoup4 pandas matplotlib seaborn jupyter
 
 ---
 
-## 🔎 Reproductibilité
+## Reproductibilité
 
 - Figer les versions dans `requirements.txt` (exemple) :
 
@@ -173,13 +155,9 @@ jupyter==1.0.0
 
 ---
 
-## 🪪 Licence & crédits
+## Licence & crédits
 
 - Données : _Books to Scrape_ — site de démonstration pour l’apprentissage du scraping.
 - Code : libre d’usage à des fins pédagogiques. Ajoute une licence (MIT/Apache-2.0) si tu publies le dépôt.
 
----
 
-## 💬 Contact
-
-Pour toute question / amélioration : ouvre une _issue_ ou ping dans la discussion du projet.
